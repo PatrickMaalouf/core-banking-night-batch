@@ -1,0 +1,24 @@
+BANQUE PATSERVER    ACCOUNT LISTING       RUN DATE: 2026/11/21    PAGE:   1
+
+ ACCOUNT     CUSTOMER NAME                   BRCH  T        BALANCE   OPENED
+--------------------------------------------------------------------------------
+ 1000000001  JEAN DUPONT                     PAR1  C       1,500.00   2019/03/15
+ 1000000002  MARIE LEFEBVRE                  PAR1  S      25,000.50   2020/07/01
+ 1000000003  KARIM HADDAD                    LYO2  C         450.75-  2021/01/10
+ 1000000004  PATRICK MAALOUF                 BEI2  S         450.80-  2021/01/17
+ 1000000005  SOPHIE MARTIN                   PAR1  C      91,000.00   2021/03/22
+ 1000000006  LAURENT DUBOIS                  MAR1  C       2,000.00-  2021/05/10
+ 1000000007  ISABELLE MOREAU                 PAR2  S      66,250.39   2022/01/03
+ 1000000008  THOMAS PETIT                    LYO2  C       9,740.60   2015/01/03
+ 1000000009  CAMILLE ROUX                    NAN1  S      11,729.79   2015/02/18
+ 1000000010  NICOLAS FOURNIER                PAR1  S      94,877.38   2013/04/21
+ 1000000011  ELODIE GIRARD                   NAN1  C       8,329.70   2012/09/28
+ 1000000012  ANTOINE BONNET                  LYO2  C         313.78-  2021/05/18
+ 1000000013  JULIE LAMBERT                   PAR1  C      31,529.52   2020/12/03
+ 1000000014  MAXIME FONTAINE                 PAR2  C      83,294.53   2018/06/15
+ 1000000015  CHLOE ROUSSEAU                  LYO2  S      50,302.55   2015/03/23
+ 1000000016  HUGO VINCENT                    PAR1  C      50,383.44   2017/12/15
+ 1000000017  LEA MULLER                      PAR1  S      19,818.15   2020/07/06
+ 1000000018  LUCAS FAURE                     PAR2  S      82,044.39   2018/01/22
+ 1000000019  SARAH ANDRE                     LYO2  C      57,073.06   2021/08/19
+ 1000000020  YOUSSEF BENALI                  PAR1  S      15,712.80   2016/08/23

@@ -51,6 +51,8 @@
        01  WS-LINES-PER-PAGE   PIC 99      VALUE 20.
        01  WS-PRINT-LINE       PIC X(80).
        01  WS-ADVANCE          PIC 9       VALUE 1.
+       01  WS-TOTAL-BALANCE    PIC S9(13)V99  VALUE 0.
+       01  WS-NEG-COUNT        PIC 9(5)       VALUE 0.
        01  WS-HEADER-1.
            05  FILLER          PIC X(20)   VALUE 'BANQUE PATSERVER'.
            05  FILLER          PIC X(22)   VALUE 'ACCOUNT LISTING'.
@@ -73,6 +75,20 @@
            05 FILLER PIC X(2) VALUE SPACES.
            05 FILLER PIC X(10) VALUE 'OPENED'.
        01  WS-HEADER-3         PIC X(80)   VALUE ALL '-'.
+       01  WS-FOOTER-COUNT.
+           05  FILLER PIC X(21)   VALUE ' ACCOUNTS LISTED   : '.
+           05  FILLER PIC X(14)   VALUE SPACES.
+           05  FT-COUNT PIC ZZ,ZZ9.
+       01  WS-FOOTER-TOTAL.
+           05  FILLER PIC X(21)   VALUE ' TOTAL BALANCE     : '.
+           05  FT-TOTAL PIC Z,ZZZ,ZZZ,ZZZ,ZZ9.99-.
+       01  WS-FOOTER-NEG.
+           05  FILLER PIC X(21)   VALUE ' NEGATIVE BALANCES : '.
+           05  FILLER PIC X(14)   VALUE SPACES.
+           05  FT-NEG PIC ZZ,ZZ9.
+       01  WS-FOOTER-END.
+           05  FILLER PIC X(30)   VALUE SPACES.
+           05  FILLER PIC X(21)   VALUE '*** END OF REPORT ***'.
        PROCEDURE DIVISION.
        0000-MAIN.
            PERFORM 1000-INITIALIZE
@@ -107,6 +123,10 @@
                PERFORM 4000-PRINT-HEADINGS
            END-IF
            ADD 1 TO WS-REC-COUNT
+           ADD ACC-BALANCE TO WS-TOTAL-BALANCE
+           IF ACC-BALANCE IS NEGATIVE
+               ADD 1 TO WS-NEG-COUNT
+           END-IF
            MOVE ACC-NUMBER TO DL-ACC-NUMBER
            MOVE ACC-CUST-NAME TO DL-CUST-NAME
            MOVE ACC-BRANCH-CODE TO DL-BRANCH
@@ -121,6 +141,7 @@
            .
       *Closes the file and shows the totals
        3000-TERMINATE.
+           PERFORM 5000-PRINTS-TOTALS
            CLOSE ACC-FILE
            CLOSE RPT-FILE
            IF NOT ACC-FILE-OK
@@ -150,6 +171,29 @@
            MOVE 1             TO WS-ADVANCE
            PERFORM 8100-WRITE-LINE
            MOVE 0             TO WS-LINE-COUNT
+           .
+      *Prints the control totals at the end of the report
+       5000-PRINTS-TOTALS.
+           IF WS-PAGE-COUNT = 0
+              OR WS-LINE-COUNT + 7 > WS-LINES-PER-PAGE
+               PERFORM 4000-PRINT-HEADINGS
+           END-IF
+           MOVE WS-REC-COUNT     TO FT-COUNT
+           MOVE WS-TOTAL-BALANCE TO FT-TOTAL
+           MOVE WS-NEG-COUNT     TO FT-NEG
+           MOVE WS-HEADER-3      TO WS-PRINT-LINE
+           MOVE 2                TO WS-ADVANCE
+           PERFORM 8100-WRITE-LINE
+           MOVE WS-FOOTER-COUNT  TO WS-PRINT-LINE
+           MOVE 1                TO WS-ADVANCE
+           PERFORM 8100-WRITE-LINE
+           MOVE WS-FOOTER-TOTAL  TO WS-PRINT-LINE
+           PERFORM 8100-WRITE-LINE
+           MOVE WS-FOOTER-NEG    TO WS-PRINT-LINE
+           PERFORM 8100-WRITE-LINE
+           MOVE WS-FOOTER-END    TO WS-PRINT-LINE
+           MOVE 2                TO WS-ADVANCE
+           PERFORM 8100-WRITE-LINE
            .
       *Reads the next account and checks the file status
        8000-READ-ACCOUNT.

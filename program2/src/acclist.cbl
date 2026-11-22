@@ -20,7 +20,7 @@
            05 ACC-BALANCE PIC S9(8)V99 SIGN IS TRAILING SEPARATE.
            05 ACC-OPEN-DATE PIC 9(8).
        FD RPT-FILE.
-       01 RPT-LINE PIC X(80).
+       01 RPT-LINE PIC X(132).
        WORKING-STORAGE SECTION.
        01 WS-EOF-FLAG PIC X VALUE 'N'.
            88 END-OF-FILE VALUE 'Y'.
@@ -43,13 +43,15 @@
            05 DL-TYPE PIC X(1).
            05 FILLER PIC X(2) VALUE SPACES.
            05 DL-BALANCE PIC ZZ,ZZZ,ZZ9.99-.
+           05 FILLER PIC X(1) VALUE SPACES.
+           05 DL-FLAG PIC X(2).
            05 FILLER PIC X(2) VALUE SPACES.
            05 DL-OPEN-DATE PIC 9999/99/99.
        01  WS-RUN-DATE         PIC 9(8).
        01  WS-PAGE-COUNT       PIC 9(3)    VALUE 0.
        01  WS-LINE-COUNT       PIC 99      VALUE 99.
        01  WS-LINES-PER-PAGE   PIC 99      VALUE 20.
-       01  WS-PRINT-LINE       PIC X(80).
+       01  WS-PRINT-LINE       PIC X(132).
        01  WS-ADVANCE          PIC 9       VALUE 1.
        01  WS-TOTAL-BALANCE    PIC S9(13)V99  VALUE 0.
        01  WS-NEG-COUNT        PIC 9(5)       VALUE 0.
@@ -72,9 +74,11 @@
            05 FILLER PIC X(1) VALUE 'T'.
            05 FILLER PIC X(2) VALUE SPACES.
            05 FILLER PIC X(14) VALUE '      BALANCE ' .
+           05 FILLER PIC X(1) VALUE SPACES.
+           05 FILLER PIC X(2) VALUE SPACES.
            05 FILLER PIC X(2) VALUE SPACES.
            05 FILLER PIC X(10) VALUE 'OPENED'.
-       01  WS-HEADER-3         PIC X(80)   VALUE ALL '-'.
+       01  WS-HEADER-3         PIC X(132)   VALUE ALL '-'.
        01  WS-FOOTER-COUNT.
            05  FILLER PIC X(21)   VALUE ' ACCOUNTS LISTED   : '.
            05  FILLER PIC X(14)   VALUE SPACES.
@@ -89,6 +93,9 @@
        01  WS-FOOTER-END.
            05  FILLER PIC X(30)   VALUE SPACES.
            05  FILLER PIC X(21)   VALUE '*** END OF REPORT ***'.
+       01  WS-FOOTER-LEGEND.
+           05  FILLER PIC X(1)    VALUE SPACES.
+           05  FILLER PIC X(21)   VALUE '** = NEGATIVE BALANCE'.
        PROCEDURE DIVISION.
        0000-MAIN.
            PERFORM 1000-INITIALIZE
@@ -133,6 +140,11 @@
            MOVE ACC-TYPE TO DL-TYPE
            MOVE ACC-BALANCE TO DL-BALANCE
            MOVE ACC-OPEN-DATE TO DL-OPEN-DATE
+           IF ACC-BALANCE IS NEGATIVE
+               MOVE '**' TO DL-FLAG
+           ELSE
+               MOVE SPACES TO DL-FLAG
+           END-IF
            MOVE WS-DETAIL-LINE TO WS-PRINT-LINE
            MOVE 1 TO WS-ADVANCE
            PERFORM 8100-WRITE-LINE
@@ -175,7 +187,7 @@
       *Prints the control totals at the end of the report
        5000-PRINTS-TOTALS.
            IF WS-PAGE-COUNT = 0
-              OR WS-LINE-COUNT + 7 > WS-LINES-PER-PAGE
+              OR WS-LINE-COUNT + 8 > WS-LINES-PER-PAGE
                PERFORM 4000-PRINT-HEADINGS
            END-IF
            MOVE WS-REC-COUNT     TO FT-COUNT
@@ -192,7 +204,9 @@
            MOVE WS-FOOTER-NEG    TO WS-PRINT-LINE
            PERFORM 8100-WRITE-LINE
            MOVE WS-FOOTER-END    TO WS-PRINT-LINE
+           PERFORM 8100-WRITE-LINE
            MOVE 2                TO WS-ADVANCE
+           MOVE WS-FOOTER-LEGEND  TO WS-PRINT-LINE
            PERFORM 8100-WRITE-LINE
            .
       *Reads the next account and checks the file status

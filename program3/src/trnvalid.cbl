@@ -88,6 +88,35 @@
        01  WS-RUN-DATE         PIC 9(8).
        01  WS-ATM-LIMIT        PIC 9(9)V99   VALUE 1000.00.
 
+       01  WS-REASON-TABLE.
+           05  WS-REASON-COUNT     PIC 9(7)    OCCURS 8 TIMES.
+       01  WS-RULE-NUM         PIC 99.
+
+       01  WS-RULE-NAME-VALUES.
+           05  FILLER  PIC X(30)  VALUE 'R01 INVALID ACCOUNT'.
+           05  FILLER  PIC X(30)  VALUE 'R02 UNKNOWN TYPE'.
+           05  FILLER  PIC X(30)  VALUE 'R03 INVALID AMOUNT'.
+           05  FILLER  PIC X(30)  VALUE 'R04 INVALID DATE'.
+           05  FILLER  PIC X(30)  VALUE 'R05 FUTURE DATE'.
+           05  FILLER  PIC X(30)  VALUE 'R06 INVALID TRANSFER'.
+           05  FILLER  PIC X(30)  VALUE 'R07 ATM LIMIT EXCEEDED'.
+           05  FILLER  PIC X(30)  VALUE 'R08 UNKNOWN CHANNEL'.
+       01  WS-RULE-NAMES REDEFINES WS-RULE-NAME-VALUES.
+           05  WS-RULE-NAME        PIC X(30)   OCCURS 8 TIMES.
+
+       01  WS-AMT-READ         PIC 9(11)V99  VALUE 0.
+       01  WS-AMT-VALID        PIC 9(11)V99  VALUE 0.
+       01  WS-AMT-REJECTED     PIC 9(11)V99  VALUE 0.
+       01  WS-AMT-NOT-NUMERIC  PIC 9(7)      VALUE 0.
+
+       01  WS-AMOUNT-ED        PIC ZZ,ZZZ,ZZZ,ZZ9.99.
+       01  WS-RUN-DATE-ED      PIC 9999/99/99.
+       01  WS-SEPARATOR        PIC X(53)     VALUE ALL '-'.
+
+       01  WS-BALANCE-FLAG     PIC X       VALUE 'Y'.
+           88  TOTALS-IN-BALANCE           VALUE 'Y'.
+           88  TOTALS-OUT-OF-BALANCE       VALUE 'N'.
+
        PROCEDURE DIVISION.
        0000-MAIN.
            PERFORM 1000-INITIALIZE
@@ -99,6 +128,7 @@
        1000-INITIALIZE.
            SET NOT-END-OF-FILE TO TRUE
            MOVE FUNCTION CURRENT-DATE(1:8) TO WS-RUN-DATE
+           INITIALIZE WS-REASON-TABLE
            OPEN INPUT TRANS-FILE
            IF NOT TRANS-OK
                DISPLAY 'TRNVALID: ERROR OPENING TRANSACTION FILE, '
@@ -131,6 +161,7 @@
            ELSE
                PERFORM 8200-WRITE-REJECT
            END-IF
+           PERFORM 2200-ADD-AMOUNTS
            PERFORM 8000-READ-TRANS
            .
       * Applies the rules in order; the first rule that fails wins
@@ -285,33 +316,92 @@
                MOVE 'UNKNOWN CHANNEL' TO WS-REJECT-DESC
            END-IF
            .
+      * Adds the amount to the control totals, if it is numeric
+       2200-ADD-AMOUNTS.
+           IF TR-AMOUNT IS NUMERIC
+               ADD TR-AMOUNT TO WS-AMT-READ
+               IF RECORD-IS-VALID
+                   ADD TR-AMOUNT TO WS-AMT-VALID
+               ELSE
+                   ADD TR-AMOUNT TO WS-AMT-REJECTED
+               END-IF
+           ELSE
+               ADD 1 TO WS-AMT-NOT-NUMERIC
+           END-IF
+           .
       *Closes the file and shows the counts
        3000-TERMINATE.
            CLOSE TRANS-FILE
            SET TRANS-IS-CLOSED TO TRUE
            CLOSE VALID-FILE
            SET VALID-IS-CLOSED TO TRUE
-           IF NOT TRANS-OK OR NOT VALID-OK
+           IF NOT TRANS-OK OR NOT VALID-OK OR NOT REJECT-OK
                DISPLAY 'TRNVALID: ERROR CLOSING FILES, STATUS = '
                        WS-TRANS-STATUS ' / ' WS-VALID-STATUS
                PERFORM 9999-ABEND
            END-IF
            CLOSE REJECT-FILE
            SET REJECT-IS-CLOSED TO TRUE
-           IF NOT TRANS-OK OR NOT VALID-OK OR NOT REJECT-OK
-               DISPLAY 'TRNVALID: ERROR CLOSING FILES, STATUS = '
-                       WS-TRANS-STATUS ' / ' WS-VALID-STATUS
-                       ' / ' WS-REJECT-STATUS
-               PERFORM 9999-ABEND
-           END-IF
-           MOVE WS-READ-COUNT  TO WS-COUNT-ED
-           DISPLAY 'TRNVALID: RECORDS READ    : ' WS-COUNT-ED
-           MOVE WS-VALID-COUNT TO WS-COUNT-ED
-           DISPLAY 'TRNVALID: RECORDS VALID : ' WS-COUNT-ED
-           MOVE WS-REJECT-COUNT TO WS-COUNT-ED
-           DISPLAY 'TRNVALID: RECORDS REJECTED: ' WS-COUNT-ED
+           PERFORM 3200-CHECK-BALANCE
+           PERFORM 3100-PRINT-CONTROL-REPORT
+           PERFORM 3300-SET-RETURN-CODE
            .
-      
+      * Displays the control report (goes to SYSOUT on the mainframe)
+       3100-PRINT-CONTROL-REPORT.
+           MOVE WS-RUN-DATE TO WS-RUN-DATE-ED
+           DISPLAY 'TRNVALID CONTROL REPORT          RUN DATE: '
+                   WS-RUN-DATE-ED
+           DISPLAY WS-SEPARATOR
+           MOVE WS-READ-COUNT      TO WS-COUNT-ED
+           DISPLAY 'RECORDS READ        : ' WS-COUNT-ED
+           MOVE WS-VALID-COUNT     TO WS-COUNT-ED
+           DISPLAY 'RECORDS VALID       : ' WS-COUNT-ED
+           MOVE WS-REJECT-COUNT    TO WS-COUNT-ED
+           DISPLAY 'RECORDS REJECTED    : ' WS-COUNT-ED
+           DISPLAY ' '
+           MOVE WS-AMT-READ        TO WS-AMOUNT-ED
+           DISPLAY 'AMOUNT READ         : ' WS-AMOUNT-ED
+           MOVE WS-AMT-VALID       TO WS-AMOUNT-ED
+           DISPLAY 'AMOUNT VALID        : ' WS-AMOUNT-ED
+           MOVE WS-AMT-REJECTED    TO WS-AMOUNT-ED
+           DISPLAY 'AMOUNT REJECTED     : ' WS-AMOUNT-ED
+           MOVE WS-AMT-NOT-NUMERIC TO WS-COUNT-ED
+           DISPLAY 'AMOUNTS NOT NUMERIC : ' WS-COUNT-ED
+           DISPLAY ' '
+           DISPLAY 'REJECTS BY REASON'
+           PERFORM VARYING WS-RULE-NUM FROM 1 BY 1
+                   UNTIL WS-RULE-NUM > 8
+               MOVE WS-REASON-COUNT(WS-RULE-NUM) TO WS-COUNT-ED
+               DISPLAY WS-RULE-NAME(WS-RULE-NUM) ': ' WS-COUNT-ED
+           END-PERFORM
+           DISPLAY ' '
+           IF TOTALS-IN-BALANCE
+               DISPLAY 'CONTROL TOTALS IN BALANCE'
+           ELSE
+               DISPLAY '*** CONTROL TOTALS OUT OF BALANCE ***'
+           END-IF
+           .
+      * Checks that every record and every amount is accounted for
+       3200-CHECK-BALANCE.
+           SET TOTALS-IN-BALANCE TO TRUE
+           IF WS-READ-COUNT NOT = WS-VALID-COUNT + WS-REJECT-COUNT
+               SET TOTALS-OUT-OF-BALANCE TO TRUE
+           END-IF
+           IF WS-AMT-READ NOT = WS-AMT-VALID + WS-AMT-REJECTED
+               SET TOTALS-OUT-OF-BALANCE TO TRUE
+           END-IF
+           .
+      * Sets the return code for the scheduler: 8 beats 4 beats 0
+       3300-SET-RETURN-CODE.
+           EVALUATE TRUE
+               WHEN TOTALS-OUT-OF-BALANCE
+                   MOVE 8 TO RETURN-CODE
+               WHEN WS-REJECT-COUNT > 0
+                   MOVE 4 TO RETURN-CODE
+               WHEN OTHER
+                   MOVE 0 TO RETURN-CODE
+           END-EVALUATE
+           .
       *Reads the next transaction and checks the file status
        8000-READ-TRANS.
            READ TRANS-FILE
@@ -348,6 +438,8 @@
                PERFORM 9999-ABEND
            END-IF
            ADD 1 TO WS-REJECT-COUNT
+           MOVE WS-REJECT-CODE(2:2) TO WS-RULE-NUM
+           ADD 1 TO WS-REASON-COUNT(WS-RULE-NUM)
            .
       * Abnormal end: closes whatever is open, sets RC 12 and stops
        9999-ABEND.

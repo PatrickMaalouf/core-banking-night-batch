@@ -1,0 +1,20 @@
+TRNVALID CONTROL REPORT          RUN DATE: 2026/11/22
+-----------------------------------------------------
+RECORDS READ        :        32
+RECORDS VALID       :        18
+RECORDS REJECTED    :        14
+ 
+AMOUNT READ         :         18,497.94
+AMOUNT VALID        :         14,627.93
+AMOUNT REJECTED     :          3,870.01
+AMOUNTS NOT NUMERIC :         1
+ 
+REJECTS BY REASON
+R01 INVALID ACCOUNT           :         2
+R02 UNKNOWN TYPE              :         2
+R03 INVALID AMOUNT            :         2
+R04 INVALID DATE              :         3
+R05 FUTURE DATE               :         1
+R06 INVALID TRANSFER          :         2
+R07 ATM LIMIT EXCEEDED        :         1
+R08 UNKNOWN CHANNEL           :         1

@@ -144,6 +144,14 @@
            05  AU-TYPE         PIC X(2).
            05  AU-AMOUNT       PIC ZZZ,ZZZ,ZZ9.99.
            05  FILLER          PIC X(15)   VALUE '  NOT APPLIED'.
+
+       01  WS-OLD-TOTAL        PIC S9(13)V99  VALUE 0.
+       01  WS-NEW-TOTAL        PIC S9(13)V99  VALUE 0.
+       01  WS-EXPECTED-TOTAL   PIC S9(13)V99.
+       01  WS-SIGNED-ED        PIC Z,ZZZ,ZZZ,ZZZ,ZZ9.99-.
+       01  WS-BALANCE-FLAG     PIC X          VALUE 'Y'.
+           88  TOTALS-IN-BALANCE              VALUE 'Y'.
+           88  TOTALS-OUT-OF-BALANCE          VALUE 'N'.
        PROCEDURE DIVISION.
        0000-MAIN.
            PERFORM 1000-INITIALIZE
@@ -304,6 +312,7 @@
                        ' / ' WS-AUD-STATUS
                PERFORM 9999-ABEND
            END-IF
+           PERFORM 3200-CHECK-BALANCE
            MOVE WS-MAST-READ    TO WS-COUNT-ED
            DISPLAY 'MASTUPD: MASTERS READ      : ' WS-COUNT-ED
            MOVE WS-MAST-WRITTEN TO WS-COUNT-ED
@@ -328,6 +337,51 @@
            DISPLAY 'MASTUPD: AMOUNT REFUSED    : ' WS-AMOUNT-ED
            MOVE WS-ACCOUNTS-UPDATED TO WS-COUNT-ED
            DISPLAY 'MASTUPD: ACCOUNTS UPDATED  : ' WS-COUNT-ED
+           MOVE WS-OLD-TOTAL      TO WS-SIGNED-ED
+           DISPLAY 'MASTUPD: OLD BALANCE TOTAL : ' WS-SIGNED-ED
+           MOVE WS-EXPECTED-TOTAL TO WS-SIGNED-ED
+           DISPLAY 'MASTUPD: EXPECTED TOTAL    : ' WS-SIGNED-ED
+           MOVE WS-NEW-TOTAL      TO WS-SIGNED-ED
+           DISPLAY 'MASTUPD: NEW BALANCE TOTAL : ' WS-SIGNED-ED
+           IF TOTALS-IN-BALANCE
+               DISPLAY 'MASTUPD: CONTROL TOTALS IN BALANCE'
+           ELSE
+               DISPLAY 'MASTUPD: *** CONTROL TOTALS OUT OF BALANCE ***'
+           END-IF
+           PERFORM 3300-SET-RETURN-CODE
+           .
+      * Checks that every cent, account and transaction is explained
+       3200-CHECK-BALANCE.
+           SET TOTALS-IN-BALANCE TO TRUE
+           COMPUTE WS-EXPECTED-TOTAL = WS-OLD-TOTAL
+                                     + WS-TOTAL-CREDITS
+                                     - WS-TOTAL-DEBITS
+                                     - WS-TOTAL-TF-OUT
+                                     + WS-TOTAL-TF-IN
+           IF WS-NEW-TOTAL NOT = WS-EXPECTED-TOTAL
+               SET TOTALS-OUT-OF-BALANCE TO TRUE
+           END-IF
+           IF WS-TOTAL-TF-OUT NOT = WS-TOTAL-TF-IN
+               SET TOTALS-OUT-OF-BALANCE TO TRUE
+           END-IF
+           IF WS-MAST-READ NOT = WS-MAST-WRITTEN
+               SET TOTALS-OUT-OF-BALANCE TO TRUE
+           END-IF
+           IF WS-TRANS-READ NOT = WS-MATCHED + WS-UNMATCHED
+               SET TOTALS-OUT-OF-BALANCE TO TRUE
+           END-IF
+           .
+      * 8 beats 4 beats 0
+       3300-SET-RETURN-CODE.
+           EVALUATE TRUE
+               WHEN TOTALS-OUT-OF-BALANCE
+                   MOVE 8 TO RETURN-CODE
+               WHEN WS-UNMATCHED > 0
+                 OR WS-REFUSED-COUNT > 0
+                   MOVE 4 TO RETURN-CODE
+               WHEN OTHER
+                   MOVE 0 TO RETURN-CODE
+           END-EVALUATE
            .
       * First transaction for this account: print its opening balance
        7100-AUDIT-OPEN-ACCOUNT.
@@ -399,6 +453,7 @@
                WHEN MAST-OK
                    ADD 1 TO WS-MAST-READ
                    MOVE ACC-NUMBER TO WS-MAST-KEY
+                   ADD ACC-BALANCE TO WS-OLD-TOTAL
                    SET ACCOUNT-UNTOUCHED TO TRUE
                WHEN MAST-EOF
                    MOVE HIGH-VALUES TO WS-MAST-KEY
@@ -432,6 +487,7 @@
                PERFORM 9999-ABEND
            END-IF
            ADD 1 TO WS-MAST-WRITTEN
+           ADD ACC-BALANCE TO WS-NEW-TOTAL
            .
       * Writes a refused debit to the overdraft report
        8300-WRITE-OVERDRAFT.

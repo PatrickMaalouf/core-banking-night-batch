@@ -24,7 +24,7 @@ Run from the `program2` folder, because the file paths are relative to it:
 ```bash
 cd program2
 mkdir -p out
-cobc -x -Wall -o acclist src/acclist.cbl
+cobc -x -Wall -I ../copybooks -o acclist src/acclist.cbl
 ./acclist; echo "RC=$?"
 less out/ACCLIST.RPT
 ```

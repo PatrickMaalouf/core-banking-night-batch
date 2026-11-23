@@ -12,13 +12,7 @@
        DATA DIVISION.
        FILE SECTION.
        FD ACC-FILE.
-       01 ACC-REC.
-           05 ACC-NUMBER    PIC 9(10).
-           05 ACC-CUST-NAME PIC X(30).
-           05 ACC-BRANCH-CODE PIC X(4).
-           05 ACC-TYPE PIC X(1).
-           05 ACC-BALANCE PIC S9(8)V99 SIGN IS TRAILING SEPARATE.
-           05 ACC-OPEN-DATE PIC 9(8).
+           COPY ACCREC.
        FD RPT-FILE.
        01 RPT-LINE PIC X(132).
        WORKING-STORAGE SECTION.

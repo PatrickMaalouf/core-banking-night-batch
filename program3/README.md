@@ -24,7 +24,7 @@ Run from the `program3` folder, because the file paths are relative to it:
 ```bash
 cd program3
 mkdir -p out
-cobc -x -Wall -o trnvalid src/trnvalid.cbl
+cobc -x -Wall -o trnvalid -I ../copybooks src/trnvalid.cbl
 ./trnvalid; echo "RC=$?"
 ```
 

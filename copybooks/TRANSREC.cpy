@@ -12,6 +12,7 @@
                88  TR-DEPOSIT          VALUE 'DP'.
                88  TR-WITHDRAWAL       VALUE 'WD'.
                88  TR-TRANSFER         VALUE 'TF'.
+               88  TR-TRANSFER-CREDIT  VALUE 'TC'.
                88  TR-FEE              VALUE 'FE'.
                88  TR-INTEREST         VALUE 'IN'.
            05  TR-AMOUNT       PIC 9(9)V99.

@@ -49,10 +49,11 @@
        01  WS-MATCHED          PIC 9(7)    VALUE 0.
        01  WS-UNMATCHED        PIC 9(7)    VALUE 0.
        01  WS-COUNT-ED         PIC Z,ZZZ,ZZ9.
-       01  WS-TRANSFERS-SKIPPED PIC 9(7)    VALUE 0.
        01  WS-TOTAL-CREDITS    PIC 9(11)V99 VALUE 0.
        01  WS-TOTAL-DEBITS     PIC 9(11)V99 VALUE 0.
        01  WS-AMOUNT-ED        PIC ZZ,ZZZ,ZZZ,ZZ9.99.
+       01  WS-TOTAL-TF-OUT     PIC 9(11)V99 VALUE 0.
+       01  WS-TOTAL-TF-IN      PIC 9(11)V99 VALUE 0.
        PROCEDURE DIVISION.
        0000-MAIN.
            PERFORM 1000-INITIALIZE
@@ -125,7 +126,17 @@
                    END-SUBTRACT
                    ADD TR-AMOUNT TO WS-TOTAL-DEBITS
                WHEN TR-TRANSFER
-                   ADD 1 TO WS-TRANSFERS-SKIPPED
+                   SUBTRACT TR-AMOUNT FROM ACC-BALANCE
+                       ON SIZE ERROR
+                           PERFORM 2290-BALANCE-OVERFLOW
+                   END-SUBTRACT
+                   ADD TR-AMOUNT TO WS-TOTAL-TF-OUT
+               WHEN TR-TRANSFER-CREDIT
+                   ADD TR-AMOUNT TO ACC-BALANCE
+                       ON SIZE ERROR
+                           PERFORM 2290-BALANCE-OVERFLOW
+                   END-ADD
+                   ADD TR-AMOUNT TO WS-TOTAL-TF-IN
            END-EVALUATE
            .
       * A balance would exceed its field size: stop the run
@@ -163,8 +174,10 @@
            DISPLAY 'MASTUPD: MATCHED           : ' WS-COUNT-ED
            MOVE WS-UNMATCHED    TO WS-COUNT-ED
            DISPLAY 'MASTUPD: UNMATCHED         : ' WS-COUNT-ED
-           MOVE WS-TRANSFERS-SKIPPED TO WS-COUNT-ED
-           DISPLAY 'MASTUPD: TRANSFERS SKIPPED : ' WS-COUNT-ED
+           MOVE WS-TOTAL-TF-OUT TO WS-AMOUNT-ED
+           DISPLAY 'MASTUPD: TRANSFERS OUT     : ' WS-AMOUNT-ED
+           MOVE WS-TOTAL-TF-IN TO WS-AMOUNT-ED
+           DISPLAY 'MASTUPD: TRANSFERS IN      : ' WS-AMOUNT-ED
            MOVE WS-TOTAL-CREDITS     TO WS-AMOUNT-ED
            DISPLAY 'MASTUPD: TOTAL CREDITS     : ' WS-AMOUNT-ED
            MOVE WS-TOTAL-DEBITS      TO WS-AMOUNT-ED

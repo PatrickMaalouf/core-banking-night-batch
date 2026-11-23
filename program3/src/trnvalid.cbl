@@ -97,6 +97,10 @@
            88  TOTALS-IN-BALANCE           VALUE 'Y'.
            88  TOTALS-OUT-OF-BALANCE       VALUE 'N'.
 
+       COPY TRANSREC REPLACING ==TRANS-REC== BY ==LEG-REC==
+                                  LEADING ==TR-== BY ==LG-==.
+       01  WS-LEG-COUNT        PIC 9(7)    VALUE 0.
+
        PROCEDURE DIVISION.
        0000-MAIN.
            PERFORM 1000-INITIALIZE
@@ -338,6 +342,8 @@
            DISPLAY 'RECORDS VALID       : ' WS-COUNT-ED
            MOVE WS-REJECT-COUNT    TO WS-COUNT-ED
            DISPLAY 'RECORDS REJECTED    : ' WS-COUNT-ED
+           MOVE WS-LEG-COUNT       TO WS-COUNT-ED
+           DISPLAY 'TRANSFER CREDIT LEGS: ' WS-COUNT-ED
            DISPLAY ' '
            MOVE WS-AMT-READ        TO WS-AMOUNT-ED
            DISPLAY 'AMOUNT READ         : ' WS-AMOUNT-ED
@@ -405,6 +411,24 @@
                PERFORM 9999-ABEND
            END-IF
            ADD 1 TO WS-VALID-COUNT
+           IF TR-TRANSFER
+               PERFORM 8110-WRITE-CREDIT-LEG
+           END-IF
+           .
+      * Writes the credit leg of a transfer: same transaction, but on
+      * the target account, with type TC
+       8110-WRITE-CREDIT-LEG.
+           MOVE TRANS-REC  TO LEG-REC
+           SET LG-TRANSFER-CREDIT TO TRUE
+           MOVE TR-TARGET  TO LG-ACCOUNT
+           MOVE TR-ACCOUNT TO LG-TARGET
+           WRITE VALID-REC FROM LEG-REC
+           IF NOT VALID-OK
+               DISPLAY 'TRNVALID: ERROR WRITING CREDIT LEG, '
+                       'STATUS = ' WS-VALID-STATUS
+               PERFORM 9999-ABEND
+           END-IF
+           ADD 1 TO WS-LEG-COUNT
            .
       * Writes the current transaction and its reason to REJECTS
        8200-WRITE-REJECT.

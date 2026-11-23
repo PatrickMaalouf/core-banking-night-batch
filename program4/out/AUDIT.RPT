@@ -1,0 +1,74 @@
+ACCOUNT 1000000001  JEAN DUPONT                     C    OPENING BALANCE       1,500.00
+    20261002  DP  DEPOSIT       +      1,200.00       2,700.00
+    20261003  WD  WITHDRAWAL    -        350.00       2,350.00
+                                CLOSING BALANCE       2,350.00
+
+ACCOUNT 1000000002  MARIE LEFEBVRE                  S    OPENING BALANCE      25,000.50
+    20261004  IN  INTEREST      +         45.60      25,046.10
+    20261034  WD  WITHDRAWAL          30,000.00      25,046.10   REFUSED: SAVINGS CANNOT GO NEGATIVE
+                                CLOSING BALANCE      25,046.10
+
+ACCOUNT 1000000003  KARIM HADDAD                    C    OPENING BALANCE         450.75-
+    20261005  DP  DEPOSIT       +        500.00          49.25
+    20261006  FE  FEE           -         15.00          34.25
+                                CLOSING BALANCE          34.25
+
+ACCOUNT 1000000004  PATRICK MAALOUF                 S    OPENING BALANCE         450.80-
+    20261007  DP  DEPOSIT       +      1,000.00         549.20
+                                CLOSING BALANCE         549.20
+
+ACCOUNT 1000000005  SOPHIE MARTIN                   C    OPENING BALANCE      91,000.00
+    20261008  TF  TRANSFER OUT  -      2,500.00      88,500.00
+    20261009  WD  WITHDRAWAL    -      1,000.00      87,500.00
+                                CLOSING BALANCE      87,500.00
+
+ACCOUNT 1000000006  LAURENT DUBOIS                  C    OPENING BALANCE       2,000.00-
+    20261010  DP  DEPOSIT       +      3,000.00       1,000.00
+                                CLOSING BALANCE       1,000.00
+
+ACCOUNT 1000000007  ISABELLE MOREAU                 S    OPENING BALANCE      66,250.39
+    20261008  TC  TRANSFER IN   +      2,500.00      68,750.39
+                                CLOSING BALANCE      68,750.39
+
+ACCOUNT 1000000009  CAMILLE ROUX                    S    OPENING BALANCE      11,729.79
+    20261012  WD  WITHDRAWAL    -      1,500.00      10,229.79
+                                CLOSING BALANCE      10,229.79
+
+ACCOUNT 1000000013  JULIE LAMBERT                   C    OPENING BALANCE      31,529.52
+    20261035  WD  WITHDRAWAL    -     32,029.52         500.00-
+    20261036  FE  FEE                      0.01         500.00-  REFUSED: OVERDRAFT LIMIT EXCEEDED
+                                CLOSING BALANCE         500.00-
+
+ACCOUNT 1000000021  EMMA MERCIER                    C    OPENING BALANCE      51,953.49
+    20261024  DP  DEPOSIT       +        999.99      52,953.48
+                                CLOSING BALANCE      52,953.48
+
+ACCOUNT 1000000022  PAUL BLANC                      S    OPENING BALANCE       3,795.43
+    20261025  IN  INTEREST      +         12.34       3,807.77
+                                CLOSING BALANCE       3,807.77
+
+ACCOUNT 1000000023  INES GUERIN                     C    OPENING BALANCE         758.48-
+    20261026  DP  DEPOSIT       +        800.00          41.52
+                                CLOSING BALANCE          41.52
+
+ACCOUNT 1000000024  ROMAIN BOYER                    S    OPENING BALANCE      83,310.00
+    20261027  FE  FEE           -          5.00      83,305.00
+                                CLOSING BALANCE      83,305.00
+
+ACCOUNT 1000000025  MANON GARNIER                   S    OPENING BALANCE      22,982.39
+    20261028  TF  TRANSFER OUT  -        100.00      22,882.39
+                                CLOSING BALANCE      22,882.39
+
+ACCOUNT 1000000026  ALEXANDRE CHEVALIER             S    OPENING BALANCE      60,201.81
+    20261028  TC  TRANSFER IN   +        100.00      60,301.81
+                                CLOSING BALANCE      60,301.81
+
+ACCOUNT 1000000027  NOEMIE FRANCOIS                 C    OPENING BALANCE         616.67-
+    20261029  DP  DEPOSIT       +        900.00         283.33
+                                CLOSING BALANCE         283.33
+
+ACCOUNT 1000000028  VICTOR LEGRAND                  C    OPENING BALANCE       1,103.24-
+    20261030  WD  WITHDRAWAL             200.00       1,103.24-  REFUSED: OVERDRAFT LIMIT EXCEEDED
+                                CLOSING BALANCE       1,103.24-
+
+*** NO SUCH ACCOUNT  1000000099  20261031  DP        500.00  NOT APPLIED

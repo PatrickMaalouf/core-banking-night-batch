@@ -1,0 +1,69 @@
+MONTH-END INTEREST REPORT           MONTH-END DATE: 2026/11/30
+
+BRANCH BEI2  BEIRUT HAMRA
+    ACCOUNT     CUSTOMER NAME                   BALANCE BEFORE      INTEREST    BALANCE AFTER
+    1000000004  PATRICK MAALOUF                         549.20          0.90           550.10
+      SAVINGS ACCOUNTS                  1 ACCS          549.20          0.90           550.10
+    TOTAL BRANCH BEI2                   1 ACCS          549.20          0.90           550.10
+
+BRANCH LYO2  LYON PART-DIEU
+    ACCOUNT     CUSTOMER NAME                   BALANCE BEFORE      INTEREST    BALANCE AFTER
+    1000000003  KARIM HADDAD                             34.25          0.00            34.25
+    1000000008  THOMAS PETIT                          9,740.60          0.00         9,740.60
+    1000000012  ANTOINE BONNET                          313.78-         3.09-          316.87-
+    1000000019  SARAH ANDRE                          57,073.06          0.00        57,073.06
+    1000000028  VICTOR LEGRAND                        1,103.24-        10.88-        1,114.12-
+      CURRENT ACCOUNTS                  5 ACCS       65,430.89         13.97-       65,416.92
+    1000000015  CHLOE ROUSSEAU                       50,302.55        103.36        50,405.91
+    1000000022  PAUL BLANC                            3,807.77          6.26         3,814.03
+    1000000025  MANON GARNIER                        22,882.39         47.02        22,929.41
+      SAVINGS ACCOUNTS                  3 ACCS       76,992.71        156.64        77,149.35
+    TOTAL BRANCH LYO2                   8 ACCS      142,423.60        142.67       142,566.27
+
+BRANCH MAR1  MARSEILLE VIEUX-PORT
+    ACCOUNT     CUSTOMER NAME                   BALANCE BEFORE      INTEREST    BALANCE AFTER
+    1000000006  LAURENT DUBOIS                        1,000.00          0.00         1,000.00
+      CURRENT ACCOUNTS                  1 ACCS        1,000.00          0.00         1,000.00
+    TOTAL BRANCH MAR1                   1 ACCS        1,000.00          0.00         1,000.00
+
+BRANCH NAN1  NANTES CENTRE
+    ACCOUNT     CUSTOMER NAME                   BALANCE BEFORE      INTEREST    BALANCE AFTER
+    1000000011  ELODIE GIRARD                         8,329.70          0.00         8,329.70
+    1000000023  INES GUERIN                              41.52          0.00            41.52
+    1000000030  RAPHAEL PERRIN                       93,840.22          0.00        93,840.22
+      CURRENT ACCOUNTS                  3 ACCS      102,211.44          0.00       102,211.44
+    1000000009  CAMILLE ROUX                         10,229.79         21.02        10,250.81
+    1000000024  ROMAIN BOYER                         83,305.00        171.17        83,476.17
+    1000000026  ALEXANDRE CHEVALIER                  60,301.81        123.91        60,425.72
+    1000000031  ZOE ROBIN                            10,453.45         21.48        10,474.93
+      SAVINGS ACCOUNTS                  4 ACCS      164,290.05        337.58       164,627.63
+    TOTAL BRANCH NAN1                   7 ACCS      266,501.49        337.58       266,839.07
+
+BRANCH PAR1  PARIS OPERA
+    ACCOUNT     CUSTOMER NAME                   BALANCE BEFORE      INTEREST    BALANCE AFTER
+    1000000001  JEAN DUPONT                           2,350.00          0.00         2,350.00
+    1000000005  SOPHIE MARTIN                        87,500.00          0.00        87,500.00
+    1000000013  JULIE LAMBERT                           500.00-         4.93-          504.93-
+    1000000016  HUGO VINCENT                         50,383.44          0.00        50,383.44
+    1000000021  EMMA MERCIER                         52,953.48          0.00        52,953.48
+    1000000027  NOEMIE FRANCOIS                         283.33          0.00           283.33
+      CURRENT ACCOUNTS                  6 ACCS      192,970.25          4.93-      192,965.32
+    1000000002  MARIE LEFEBVRE                       25,046.10         51.46        25,097.56
+    1000000010  NICOLAS FOURNIER                     94,877.38        194.95        95,072.33
+    1000000017  LEA MULLER                           19,818.15         40.72        19,858.87
+    1000000020  YOUSSEF BENALI                       15,712.80         32.29        15,745.09
+      SAVINGS ACCOUNTS                  4 ACCS      155,454.43        319.42       155,773.85
+    TOTAL BRANCH PAR1                  10 ACCS      348,424.68        314.49       348,739.17
+
+BRANCH PAR2  PARIS LA DEFENSE
+    ACCOUNT     CUSTOMER NAME                   BALANCE BEFORE      INTEREST    BALANCE AFTER
+    1000000014  MAXIME FONTAINE                      83,294.53          0.00        83,294.53
+      CURRENT ACCOUNTS                  1 ACCS       83,294.53          0.00        83,294.53
+    1000000007  ISABELLE MOREAU                      68,750.39        141.27        68,891.66
+    1000000018  LUCAS FAURE                          82,044.39        168.58        82,212.97
+    1000000029  CLARA GAUTHIER                       86,495.11        177.73        86,672.84
+    1000000032  GABRIEL CLEMENT                      18,452.90         37.92        18,490.82
+      SAVINGS ACCOUNTS                  4 ACCS      255,742.79        525.50       256,268.29
+    TOTAL BRANCH PAR2                   5 ACCS      339,037.32        525.50       339,562.82
+
+    GRAND TOTAL                        32 ACCS    1,097,936.29      1,321.14     1,099,257.43

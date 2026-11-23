@@ -1,8 +1,9 @@
-TRNVALID CONTROL REPORT          RUN DATE: 2026/11/22
+TRNVALID CONTROL REPORT          RUN DATE: 2026/11/23
 -----------------------------------------------------
 RECORDS READ        :        32
 RECORDS VALID       :        18
 RECORDS REJECTED    :        14
+TRANSFER CREDIT LEGS:         2
  
 AMOUNT READ         :         18,497.94
 AMOUNT VALID        :         14,627.93
@@ -18,3 +19,5 @@ R05 FUTURE DATE               :         1
 R06 INVALID TRANSFER          :         2
 R07 ATM LIMIT EXCEEDED        :         1
 R08 UNKNOWN CHANNEL           :         1
+ 
+CONTROL TOTALS IN BALANCE
